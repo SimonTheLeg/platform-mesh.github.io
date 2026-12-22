@@ -144,9 +144,7 @@ provider before continuing. Verify resolution before running the next command.
 Install the Platform Mesh operator:
 
 ```shell
-test -n "${base_domain:-}"
-test -n "${platform_mesh_version:-}"
-test -n "${load_balancer_address:-}" || { echo "load_balancer_address is not set"; exit 1; }
+echo "base_domain=${base_domain} platform_mesh_version=${platform_mesh_version} load_balancer_address=${load_balancer_address}"
 
 helm upgrade --install platform-mesh-operator \
   oci://ghcr.io/platform-mesh/helm-charts/platform-mesh-operator \
