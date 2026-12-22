@@ -38,7 +38,7 @@ If you want to try Platform Mesh locally first, start with the [Quickstart](../g
 Set `platform_mesh_version` once; all subsequent commands use it.
 
 ```shell
-platform_mesh_version=26.11.0
+platform_mesh_version=26.11.2
 ```
 
 ### 2. Install prerequisites
