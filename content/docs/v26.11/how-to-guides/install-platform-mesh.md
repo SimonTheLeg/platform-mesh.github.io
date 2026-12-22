@@ -260,10 +260,28 @@ For air-gapped environments, follow the [air-gapped deployment guide](./install-
 ### Portal redirects to `<org-name>.<base-domain>` and the browser shows a certificate error
 
 The wildcard certificate covers `*.<base-domain>` but the browser has not yet trusted the
-CA. Import `platform-mesh-domain-ca.crt` into your trust store. 
+CA. Import `platform-mesh-domain-ca.crt` into your trust store.
+
+### Accessing Platform Mesh Portal
+
+If you have deployed Platform Mesh with the default Keycloak, you will need to run the following steps to log into the UI.
+
+In order to access the Platform Mesh Portal, you will need to create a user in the `welcome` realm:
+
+1. Retrieve keycloak-admin credentials. Do not forget to change these!
+
+    ```sh
+    kubectl -n platform-mesh-system get secret keycloak-admin \
+            -o go-template='{{.data.username | base64decode}}{{"\n"}}{{.data.password | base64decode}}'
+    ```
+
+2. Log into the master realm at `<base-domain>/keycloak/admin/master`
+
+3. Switch to the `welcome` realm, create a new user, and set their credentials. Afterwards, set email-verified to true.
+
+4. Log into Platform Mesh Portal with your newly created credentials.
 
 ## Next step
 
 [Onboard an organization](./onboard-organization) -
 create the first organization and configure initial user access.
-
